@@ -1,0 +1,130 @@
+# 📓 PROJECT LOG — Smart Learning Analytics
+> **Nhật ký kỹ sư** — Ghi lại hành trình từ fresher đến sản phẩm thật.
+> Mỗi ngày/mỗi buổi code: ghi lại ngay khi còn nhớ, đừng để đến hôm sau.
+
+---
+
+## 🗂️ Cấu trúc mỗi entry
+
+```
+## [Ngày] — [Giai đoạn] — [Tóm tắt 1 dòng]
+### ✅ Hôm nay làm được
+### ❌ Lỗi gặp phải
+### 🔍 Nguyên nhân
+### 🔧 Cách fix
+### 💡 Học được gì mới
+### ❓ Câu hỏi còn mở (chưa hiểu, cần đọc thêm)
+### ⏭️ Kế hoạch buổi tiếp theo
+```
+
+---
+
+## 📌 Quyết định thiết kế (Design Decisions)
+> Mỗi khi bạn phải **chọn 1 trong nhiều cách**, ghi lại ở đây: chọn gì, vì sao không chọn cái còn lại.
+
+| Ngày | Quyết định | Lý do chọn | Đã từ chối cái gì |
+|------|-----------|------------|-------------------|
+|-- day_of_week: 1 = Thứ Hai, 2 = Thứ Ba, ..., 7 = Chủ Nhật (theo ISO-8601)
+- [Để sau] Nghiên cứu thuật toán forgetting curve/spaced repetition (SM-2) để tự động 
+  nhắc lại kỹ năng đã lâu chưa ôn. Dữ liệu cần: created_at trong diagnostic_reports 
+  (đã có sẵn), có thể cần thêm bảng "review_history" riêng nếu muốn tách biệt lịch sử 
+  ôn tập khỏi lịch sử chẩn đoán. Ưu tiên làm sau khi xong bản rule-based cơ bản (GD5-6).
+  - Dùng ddl-auto=update trong giai đoạn dev, chuyển sang Flyway khi gần deploy (GD10).
+  Lý do: đang tập trung học JPA Entity/annotation, chưa cần migration chuẩn ngay.
+  - Tạm hoãn Spring Security/JWT để tập trung code CRUD nghiệp vụ trước.
+    User_id sẽ truyền trực tiếp qua request (query param/body) thay vì lấy từ token.
+    Cần quay lại thêm Auth thật ở giai đoạn sau, sửa lại các chỗ nhận user_id.
+
+    @OnDelete là xoá data ở tầng DB, @PreRemove là xoá data ở tầng Entity. Cần chọn 1 trong 2, không dùng cả 2.
+
+---
+
+## 🐛 Bug Tracker cá nhân
+> Ghi lại các lỗi đáng nhớ — để sau này gặp lỗi tương tự bạn tự tra cứu.
+
+| # | Ngày | Lỗi (copy message) | Nguyên nhân | Cách fix | Tags |
+|---|------|-------------------|------------|---------|------|
+| 1 | | | | | |
+
+---
+
+## 📚 Tài liệu đã đọc
+> Track những gì đã đọc, đừng đọc lại từ đầu mỗi lần.
+
+| Ngày | Tài liệu | Link | Ghi chú / Điểm rút ra |
+|------|---------|------|----------------------|
+| | | | |
+
+---
+
+## 🏁 Checkpoint — Giai đoạn hoàn thành
+
+| Giai đoạn | Mô tả | Ngày xong | Mentor review | Kết quả |
+|----------|-------|----------|--------------|---------|
+| Giai đoạn 0 | Chuẩn bị môi trường + PROJECT_LOG | | Chưa | ⏳ |
+| Giai đoạn 1 | Tự viết lại yêu cầu + User Stories | | Chưa | ⏳ |
+| Giai đoạn 2 | Tự thiết kế Database + DDL | | Chưa | ⏳ |
+| Giai đoạn 3 | Auth & User module | | Chưa | ⏳ |
+| Giai đoạn 4 | Goal, Test, Question Bank CRUD | | Chưa | ⏳ |
+| Giai đoạn 5 | Diagnostic Rule-Based + Strategy Pattern | | Chưa | ⏳ |
+| Giai đoạn 6 | Scheduling Rule-Based | | Chưa | ⏳ |
+| Giai đoạn 7 | Cron Job Drift Detection | | Chưa | ⏳ |
+| Giai đoạn 8 | Frontend kết nối end-to-end | | Chưa | ⏳ |
+| Giai đoạn 9 | Tích hợp AI (Gemini) | | Chưa | ⏳ |
+| Giai đoạn 10 | Test & Deploy | | Chưa | ⏳ |
+
+---
+
+## 📅 Entries (Nhật ký theo ngày)
+
+---
+
+## 03/08/2026 — Giai đoạn 0 — Bắt đầu dự án
+
+### ✅ Hôm nay làm được
+- Đọc hiểu tài liệu BA/SA của dự án (business-logic.md)
+- Đọc lộ trình thực chiến (lo-linh-thiet-ke.md)
+- Tạo PROJECT_LOG.md
+
+### ❌ Lỗi gặp phải
+_(chưa có — mới bắt đầu)_
+
+### 🔍 Nguyên nhân
+_N/A_
+
+### 🔧 Cách fix
+_N/A_
+
+### 💡 Học được gì mới
+- Dự án có 3 AI core features: AI Diagnostics, AI Dynamic Scheduling, Natural Language Reporting
+- Luồng quan trọng nhất: Goal → Time Slots → AI sinh Study Plan → Track → Drift Detection → Re-schedule
+- `business-logic.md` và `Smart-Learning-Analytics_BA-SA-Document.md` là cùng 1 tài liệu, lưu 2 chỗ
+
+### ❓ Câu hỏi còn mở
+- _(Ghi vào đây khi bạn đọc docs và chưa hiểu điều gì)_
+
+### ⏭️ Kế hoạch buổi tiếp theo
+- Setup dependencies trong build.gradle (MySQL, JPA, Flyway, Lombok, Validation)
+- Tự vẽ ERD trước khi code Entity
+- Giai đoạn 0: đảm bảo app khởi động không lỗi sau khi thêm dependencies
+
+---
+
+<!-- COPY TEMPLATE NÀY MỖI LẦN MỞ BUỔI CODE MỚI -->
+<!--
+## DD/MM/YYYY — Giai đoạn X — [Tóm tắt 1 dòng]
+
+### ✅ Hôm nay làm được
+
+### ❌ Lỗi gặp phải
+
+### 🔍 Nguyên nhân
+
+### 🔧 Cách fix
+
+### 💡 Học được gì mới
+
+### ❓ Câu hỏi còn mở
+
+### ⏭️ Kế hoạch buổi tiếp theo
+-->
