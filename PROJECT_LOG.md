@@ -50,6 +50,14 @@ nhiều phiên bản version và có thể có nhiều previousPlan (quan hệ 1
 Dùng để phân loại buổi học.Là bảng từ điển độc lập không bị xoá theo ai
 -Bảng StudySession:
 Ghi nhận ngày học,time start,time end, trạng thái (Planning/Completed/Missed),kĩ năng học
+- Phát hiện: ddl-auto=update sinh cột created_at là NOT NULL nhưng KHÔNG có 
+  DEFAULT CURRENT_TIMESTAMP ở tầng DB (khác với DDL tay đã viết). @CreationTimestamp 
+  chỉ hoạt động khi insert qua Hibernate/JPA, không có tác dụng khi insert bằng SQL thuần.
+  Đây là lý do thực tế cần Flyway khi làm nghiêm túc - để kiểm soát chính xác DDL, 
+  không phụ thuộc vào cách Hibernate tự suy luận.
+  - [Hoàn thành GD2] Database schema đầy đủ 12 bảng, verify bằng Entity + test 
+  UNIQUE/CASCADE constraint thật trên MySQL. Bài học lớn nhất: debug FK error 
+  bằng cách kiểm tra từng bước (SELECT trước khi INSERT/DELETE), không đoán mò.
 
 
 
