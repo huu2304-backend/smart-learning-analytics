@@ -26,7 +26,8 @@
 |------|-----------|------------|-------------------|
 |-- day_of_week: 1 = Thứ Hai, 2 = Thứ Ba, ..., 7 = Chủ Nhật (theo ISO-8601)
 - [Để sau] Nghiên cứu thuật toán forgetting curve/spaced repetition (SM-2) để tự động 
-  nhắc lại kỹ năng đã lâu chưa ôn. Dữ liệu cần: created_at trong diagnostic_reports 
+  nhắc lại kỹ năng đã lâu chưa ôn.
+  Dữ liệu cần: created_at trong diagnostic_reports
   (đã có sẵn), có thể cần thêm bảng "review_history" riêng nếu muốn tách biệt lịch sử 
   ôn tập khỏi lịch sử chẩn đoán. Ưu tiên làm sau khi xong bản rule-based cơ bản (GD5-6).
   - Dùng ddl-auto=update trong giai đoạn dev, chuyển sang Flyway khi gần deploy (GD10).
@@ -38,6 +39,19 @@
     @OnDelete là xoá data ở tầng DB, @PreRemove là xoá data ở tầng Entity. Cần chọn 1 trong 2, không dùng cả 2.
 
 ---
+
+Ngày 2:
+Self-Referencing(Tự tham chếu): 1 ban ghi có thể tham chiếu đến chính nó hoặc đến 1 ban ghi khác trong cùng bảng.
+bảng Goal -mục tiêu học tập
+1 user muốn đạt điểm bao nhiều và thi vào ngày nào
+Bảng StudyPlan:
+nhiều phiên bản version và có thể có nhiều previousPlan (quan hệ 1-nhiều tự tham chiếu) để theo dõi lịch sử thay đổi mục tiêu và kế hoạch theo thời gian.
+-Bảng SkillTag:
+Dùng để phân loại buổi học.Là bảng từ điển độc lập không bị xoá theo ai
+-Bảng StudySession:
+Ghi nhận ngày học,time start,time end, trạng thái (Planning/Completed/Missed),kĩ năng học
+
+
 
 ## 🐛 Bug Tracker cá nhân
 > Ghi lại các lỗi đáng nhớ — để sau này gặp lỗi tương tự bạn tự tra cứu.
