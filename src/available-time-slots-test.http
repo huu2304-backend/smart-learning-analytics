@@ -1,0 +1,30 @@
+### 1. Tạo mới Available Time Slot
+POST http://localhost:8080/api/available-time-slots
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "dayOfWeek": 2,
+  "startTime": "19:00:00",
+  "endTime": "21:00:00"
+}
+
+### 2. Xem chi tiết theo id (thay đúng id vừa tạo ở bước 1)
+GET http://localhost:8080/api/available-time-slots/1
+
+### 3. Xem tất cả slot theo userId
+GET http://localhost:8080/api/available-time-slots?userId=2
+
+### 4. Cập nhật slot (thay đúng id)
+PUT http://localhost:8080/api/available-time-slots/1
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "dayOfWeek": 3,
+  "startTime": "20:00:00",
+  "endTime": "22:00:00"
+}
+
+### 5. Xóa slot (thay đúng id)
+DELETE http://localhost:8080/api/available-time-slots/1

@@ -58,9 +58,25 @@ Ghi nhận ngày học,time start,time end, trạng thái (Planning/Completed/Mi
   - [Hoàn thành GD2] Database schema đầy đủ 12 bảng, verify bằng Entity + test 
   UNIQUE/CASCADE constraint thật trên MySQL. Bài học lớn nhất: debug FK error 
   bằng cách kiểm tra từng bước (SELECT trước khi INSERT/DELETE), không đoán mò.
+  Đang dùng RuntimeException chung chung cho lỗi 'not found', cần thay bằng Custom Exception + GlobalExceptionHandler để trả đúng HTTP status code sau."
+
+Đang dùng RuntimeException chung chung cho lỗi 'not found', cần thay bằng Custom Exception + GlobalExceptionHandler để trả đúng HTTP status code sau."
+ — giờ chính là lúc thực hiện, vì bạn đã tự chứng kiến hậu quả thật của việc chưa làm việc này (2 API cùng bug giống nhau: getGoalById và trước đó createGoal).
+
+ - Quyết định: 1 user có thể có nhiều Goal (không giới hạn ở DB), nhưng MVP giả định
+   chỉ 1 Goal active tại 1 thời điểm, chưa thêm cột is_active/status.
+   API GET /api/goals?userId=X trả về List (không phải object đơn) để không giới hạn tương lai.
+   Cần bổ sung is_active nếu sau này thực sự cần nhiều Goal song song.
 
 
 
+
+Ngày 3:
+- [Hoàn thành] Full CRUD cho AvailableTimeSlot, test qua HTTP Client, cả 5 endpoint pass.
+  Tốc độ làm nhanh hơn hẳn Goal vì đã quen pattern — nhưng vẫn mắc lỗi thứ tự tham số
+  trong record (dù không phải lỗi thật, do tự đổi thứ tự khác gợi ý ban đầu) và thiếu
+  Setter ở update() lúc đầu. Bài học: luôn tự đối chiếu kỹ giữa DTO/Entity, đừng tin
+  vào "nhìn quen mắt".
 ## 🐛 Bug Tracker cá nhân
 > Ghi lại các lỗi đáng nhớ — để sau này gặp lỗi tương tự bạn tự tra cứu.
 

@@ -25,9 +25,6 @@ public class AvailableTimeSlot {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
-    /**
-     * Ngày trong tuần: 1 = Monday, ..., 7 = Sunday
-     */
     @Column(name = "day_of_week", nullable = false)
     private Byte dayOfWeek;
 

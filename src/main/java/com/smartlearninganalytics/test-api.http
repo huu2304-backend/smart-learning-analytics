@@ -1,0 +1,23 @@
+POST http://localhost:8080/api/goals
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "targetScore": 650,
+  "examDate": "2026-12-01"
+}
+###
+GET http://localhost:8080/api/goals/4
+###
+GET http://localhost:8080/api/goals?userId=2
+###
+PUT http://localhost:8080/api/goals/4
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "targetScore": 700,
+  "examDate": "2027-01-15"
+}
+###
+DELETE http://localhost:8080/api/goals/5
