@@ -77,6 +77,26 @@ Ngày 3:
   trong record (dù không phải lỗi thật, do tự đổi thứ tự khác gợi ý ban đầu) và thiếu
   Setter ở update() lúc đầu. Bài học: luôn tự đối chiếu kỹ giữa DTO/Entity, đừng tin
   vào "nhìn quen mắt".
+  - [Quyết định kiến trúc quan trọng] Chọn Hướng B cho AI Dynamic Scheduling:
+    Goal/examDate là "đường chân trời dài hạn", nhưng StudyPlan/StudySession chỉ
+    sinh chi tiết theo TỪNG TUẦN (không sinh trước cả tháng). Mỗi tuần user tự chọn
+    lại AvailableTimeSlot, hệ thống sinh lịch cho 7 ngày tới. Xử lý "bận đột xuất"
+    không cần cơ chế re-schedule riêng phức tạp - tự nhiên được bù đắp khi tính lại
+    ở tuần kế tiếp dựa trên tiến độ thực tế so với examDate.
+    - [Phát hiện qua test thật] generateWeeklySessions() KHÔNG có tính Idempotent —
+      gọi lại nhiều lần sẽ tạo trùng lặp StudySession cho cùng ngày. Đã verify bằng
+      cách gọi API 2 lần, database có 6 dòng thay vì 3. Cần fix trước khi coi tính
+      năng này hoàn thiện.
+      - [Nợ kỹ thuật - đã cân nhắc, chưa fix] generateWeeklySessions() không có Idempotency check,
+        có thể tạo trùng lặp session nếu gọi API 2 lần liên tiếp với cùng dữ liệu.
+        Quyết định: chấp nhận rủi ro ở giai đoạn MVP vì tỷ lệ lỗi mạng/double-call thấp với
+        quy mô user nhỏ. Sẽ fix bằng cách kiểm tra trùng theo TỪNG SLOT (không chặn cả API)
+        khi làm tính năng sửa/xóa lịch, hoặc trước khi mở rộng user thật.
+        - [Hoàn thành] StudySession: generateWeeklySessions() + CRUD cơ bản (get/getByPlan/updateStatus/delete).
+          Đây là tính năng nghiệp vụ thật đầu tiên của dự án (không chỉ CRUD đơn thuần) —
+          tự thiết kế và code được thuật toán tính ngày trong tuần (xử lý số âm/modulo),
+          phân bổ skill round-robin. Phát hiện và ghi nhận nợ kỹ thuật Idempotency, quyết định
+          hoãn fix vì rủi ro thấp ở giai đoạn MVP.
 ## 🐛 Bug Tracker cá nhân
 > Ghi lại các lỗi đáng nhớ — để sau này gặp lỗi tương tự bạn tự tra cứu.
 
@@ -99,9 +119,9 @@ Ngày 3:
 
 | Giai đoạn | Mô tả | Ngày xong | Mentor review | Kết quả |
 |----------|-------|----------|--------------|---------|
-| Giai đoạn 0 | Chuẩn bị môi trường + PROJECT_LOG | | Chưa | ⏳ |
-| Giai đoạn 1 | Tự viết lại yêu cầu + User Stories | | Chưa | ⏳ |
-| Giai đoạn 2 | Tự thiết kế Database + DDL | | Chưa | ⏳ |
+| Giai đoạn 0 | Chuẩn bị môi trường + PROJECT_LOG | | Xong  | ✅ |
+| Giai đoạn 1 | Tự viết lại yêu cầu + User Stories | | Xong |  | ✅ |
+| Giai đoạn 2 | Tự thiết kế Database + DDL | | Xong |  | ✅ |
 | Giai đoạn 3 | Auth & User module | | Chưa | ⏳ |
 | Giai đoạn 4 | Goal, Test, Question Bank CRUD | | Chưa | ⏳ |
 | Giai đoạn 5 | Diagnostic Rule-Based + Strategy Pattern | | Chưa | ⏳ |

@@ -1,0 +1,1 @@
+PATCH http://localhost:8080/api/study-sessions/1/status?status=COMPLETED

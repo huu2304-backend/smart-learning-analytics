@@ -1,0 +1,65 @@
+### ========================================
+### BƯỚC 1: Tạo Goal mới (ghi lại "id" trong response để dùng cho Bước 4)
+### ========================================
+POST http://localhost:8080/api/goals
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "targetScore": 650,
+  "examDate": "2026-12-01"
+}
+
+### ========================================
+### BƯỚC 2: Tạo các AvailableTimeSlot cho user (tạo 3 slot, 3 ngày khác nhau)
+### ========================================
+
+### Slot 1: Thứ 2 (dayOfWeek = 1)
+POST http://localhost:8080/api/available-time-slots
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "dayOfWeek": 1,
+  "startTime": "19:00:00",
+  "endTime": "20:00:00"
+}
+
+### Slot 2: Thứ 4 (dayOfWeek = 3)
+POST http://localhost:8080/api/available-time-slots
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "dayOfWeek": 3,
+  "startTime": "19:00:00",
+  "endTime": "20:00:00"
+}
+
+### Slot 3: Thứ 6 (dayOfWeek = 5)
+POST http://localhost:8080/api/available-time-slots
+Content-Type: application/json
+
+{
+  "userId": 2,
+  "dayOfWeek": 5,
+  "startTime": "20:00:00",
+  "endTime": "21:00:00"
+}
+
+### ========================================
+### BƯỚC 3: Kiểm tra danh sách slot vừa tạo (xác nhận có đủ 3 slot)
+### ========================================
+GET http://localhost:8080/api/available-time-slots?userId=2
+
+### ========================================
+### BƯỚC 4: GỌI API SINH LỊCH — thay <ID_GOAL_THẬT> bằng id lấy từ Bước 1
+### ========================================
+POST http://localhost:8080/api/study-sessions/generate?goalId=7
+
+### ========================================
+### BƯỚC 5 (tùy chọn): Nếu Bước 4 báo lỗi "No SkillTags found",
+### quay lại phpMyAdmin insert vài dòng skill_tags trước, ví dụ:
+### INSERT INTO skill_tags (tag_name) VALUES ('Ngữ pháp'), ('Từ vựng'), ('Nghe hiểu');
+### rồi chạy lại Bước 4.
+### ========================================

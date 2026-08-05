@@ -3,8 +3,10 @@ package com.smartlearninganalytics.service;
 import com.smartlearninganalytics.dto.GoalRequestDTO;
 import com.smartlearninganalytics.dto.GoalResponseDTO;
 import com.smartlearninganalytics.entity.Goal;
+import com.smartlearninganalytics.entity.StudyPlan;
 import com.smartlearninganalytics.entity.User;
 import com.smartlearninganalytics.repository.GoalRepository;
+import com.smartlearninganalytics.repository.StudyPlanRepository;
 import com.smartlearninganalytics.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,7 @@ public class GoalService {
 
     private final GoalRepository goalRepository;
     private final UserRepository userRepository;
+    private final StudyPlanRepository studyPlanRepository;
 
     public GoalResponseDTO createGoal(GoalRequestDTO request) {
         User user = userRepository.findById(request.userId())
@@ -27,6 +30,11 @@ public class GoalService {
                 .examDate(request.examDate())
                 .build();
         Goal savedGoal = goalRepository.save(goal);
+        StudyPlan studyPlan = StudyPlan.builder()
+                .goal(savedGoal)
+                .version(1)
+                .build();
+        studyPlanRepository.save(studyPlan);
         return new GoalResponseDTO(
                 savedGoal.getId(),
                 savedGoal.getTargetScore(),
